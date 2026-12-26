@@ -1,0 +1,13 @@
+# Environment & rahasia
+.env
+.env.local
+.env.*.local
+
+# Dokumen STNK sensitif unggahan pengguna
+uploads/stnk/*.pdf
+!uploads/stnk/.htaccess
+
+# Cache & file sementara OS/IDE
+.DS_Store
+Thumbs.db
+*.log

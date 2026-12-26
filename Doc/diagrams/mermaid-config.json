@@ -1,0 +1,21 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Segoe UI, Inter, Arial, sans-serif",
+    "fontSize": "15px",
+    "primaryColor": "#E8F1FC",
+    "primaryTextColor": "#0B1F3A",
+    "primaryBorderColor": "#2563EB",
+    "lineColor": "#475569",
+    "secondaryColor": "#F8FAFC",
+    "tertiaryColor": "#F1F5F9",
+    "clusterBkg": "#F8FAFC",
+    "clusterBorder": "#CBD5E1"
+  },
+  "flowchart": {
+    "curve": "basis",
+    "padding": 18,
+    "nodeSpacing": 42,
+    "rankSpacing": 52
+  }
+}

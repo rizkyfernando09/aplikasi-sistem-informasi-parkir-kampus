@@ -1,0 +1,36 @@
+flowchart TD
+    Start(["Mulai"]) --> KLogin["Klien Login ke MyTender"]
+    KLogin --> IsiTender["Isi Form Open Tender, Pagu, Peta & Denah"]
+    IsiTender --> ValidTender{"Data Tender Valid?"}
+    ValidTender -- "Tidak" --> Perbaiki["Perbaiki Data Tender"]
+    Perbaiki --> IsiTender
+    ValidTender -- "Ya" --> Publikasi["Tender Dipublikasikan di Katalog"]
+
+    Publikasi --> VLogin["Kontraktor Login & Lihat Katalog Tender"]
+    VLogin --> CekVerif{"Status Legalitas Terverifikasi Admin?"}
+    CekVerif -- "Belum" --> UploadLegal["Unggah NIB / SIUJK / SBU & Tunggu Verifikasi"]
+    UploadLegal --> VLogin
+    CekVerif -- "Ya" --> Tertarik{"Tertarik Ikut Tender?"}
+    Tertarik -- "Tidak" --> VLogin
+    Tertarik -- "Ya" --> Aanwijzing["Ikuti Aanwijzing & Isi Harga, Durasi, RAB"]
+    Aanwijzing --> KirimBid["Kirim Penawaran (Bidding)"]
+
+    KirimBid --> Banding["Klien Bandingkan Penawaran Side-by-Side"]
+    Banding --> Pilih{"Tetapkan Pemenang?"}
+    Pilih -- "Tidak" --> CekBuka{"Tender Masih Dibuka?"}
+    CekBuka -- "Ya" --> Banding
+    CekBuka -- "Tidak" --> TutupGagal["Tender Ditutup Tanpa Pemenang"]
+    TutupGagal --> EndFail(["Selesai"])
+
+    Pilih -- "Ya" --> Award["Awarding: Kontrak SPK & Skema Termin Dibuat"]
+    Award --> TTD["Tanda Tangan Digital SPK & Terbit Invoice Termin"]
+    TTD --> Bayar["Klien Bayar Termin ke Escrow (Midtrans)"]
+    Bayar --> Kerja["Kontraktor Kerjakan Proyek & Lapor Progres + Foto"]
+    Kerja --> Review{"Klien Setujui Progres?"}
+    Review -- "Minta Revisi" --> Kerja
+    Review -- "Setuju (Approve)" --> Cair["Admin Cairkan Dana (97,5% Kontraktor, 2,5% Fee MyTender)"]
+    Cair --> CekTermin{"Masih Ada Termin Berikutnya?"}
+    CekTermin -- "Ya (Buka Invoice Berikutnya)" --> Bayar
+    CekTermin -- "Tidak (Progres 100%)" --> BAST["Terbitkan BAST & Tahan Retensi 5% (30 Hari)"]
+    BAST --> RilisRet["Admin Lepas Dana Retensi & Proyek Selesai"]
+    RilisRet --> EndOk(["Selesai"])
