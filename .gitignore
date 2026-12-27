@@ -11,3 +11,6 @@ uploads/stnk/*.pdf
 .DS_Store
 Thumbs.db
 *.log
+
+# Paket deploy
+deploy_cpanel.zip

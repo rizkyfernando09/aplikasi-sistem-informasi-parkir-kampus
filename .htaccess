@@ -1,0 +1,32 @@
+# =========================================================
+# Konfigurasi Keamanan Apache (cPanel / Shared Hosting)
+# Aplikasi Sistem Informasi Parkir Kampus UBP Karawang
+# =========================================================
+
+# 1. Nonaktifkan directory listing
+Options -Indexes
+
+# 2. Paksa HTTPS (disarankan aktif di produksi agar fitur kamera Scan QR berjalan)
+#    Jika SSL/AutoSSL di cPanel sudah aktif, biarkan baris berikut aktif.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Redirect HTTP ke HTTPS (aman di belakang Cloudflare/proxy juga)
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Blokir akses langsung ke folder internal
+    RewriteRule ^(\.git|classes|Doc)(/|$) - [F,L,NC]
+</IfModule>
+
+# 3. Blokir akses langsung ke file sensitif (.env, .sql, .gitignore, .log, .md)
+<FilesMatch "(^\.env(\..*)?$|^\.git|\.(sql|log|md|bat|bak|ini|sh)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

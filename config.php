@@ -1,6 +1,41 @@
 <?php
 declare(strict_types=1);
 
+/** Fallback fungsi mbstring agar aplikasi tetap berjalan bila ekstensi mbstring belum aktif di hosting. */
+if (!function_exists('mb_strlen')) {
+    function mb_strlen(string $string, ?string $encoding = null): int
+    {
+        $chars = @preg_split('//u', $string, -1, PREG_SPLIT_NO_EMPTY);
+        return is_array($chars) ? count($chars) : strlen($string);
+    }
+}
+
+if (!function_exists('mb_substr')) {
+    function mb_substr(string $string, int $start, ?int $length = null, ?string $encoding = null): string
+    {
+        $chars = @preg_split('//u', $string, -1, PREG_SPLIT_NO_EMPTY);
+        if (!is_array($chars)) {
+            $res = $length === null ? substr($string, $start) : substr($string, $start, $length);
+            return $res === false ? '' : $res;
+        }
+        return implode('', array_slice($chars, $start, $length));
+    }
+}
+
+if (!function_exists('mb_strtoupper')) {
+    function mb_strtoupper(string $string, ?string $encoding = null): string
+    {
+        return strtoupper($string);
+    }
+}
+
+if (!function_exists('mb_strtolower')) {
+    function mb_strtolower(string $string, ?string $encoding = null): string
+    {
+        return strtolower($string);
+    }
+}
+
 /** Muat konfigurasi dari file .env lokal tanpa ketergantungan library eksternal. */
 function load_env_file(string $path): void
 {
